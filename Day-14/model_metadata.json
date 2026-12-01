@@ -1,0 +1,12 @@
+{
+  "selected_model": "Logistic Regression",
+  "selection_metric": "mean stratified 5-fold training F1",
+  "selected_threshold": 0.2,
+  "default_threshold": 0.5,
+  "random_state": 42,
+  "train_rows": 491,
+  "test_rows": 123,
+  "gender_excluded_from_model": true,
+  "reload_prediction_match": true,
+  "dataset_url": "https://raw.githubusercontent.com/ybifoundation/Dataset/main/Loan%20Eligibility%20Prediction.csv"
+}
