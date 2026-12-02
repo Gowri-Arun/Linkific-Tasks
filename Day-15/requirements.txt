@@ -1,0 +1,9 @@
+sarvamai==0.1.50
+transformers
+torch
+pandas
+matplotlib
+jupyter
+sentencepiece
+tiktoken
+protobuf>=7.36.1

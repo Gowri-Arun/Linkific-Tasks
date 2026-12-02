@@ -1,0 +1,17 @@
+variant,input,transliterated_output,target_word,expected_valid_spelling,latency_seconds,spelling_status
+pasand,"mjhe ye movie pasand nhi aayi","मुझे ये मूवी पसंद नहीं आई",पसंद,"पसंद|पसन्द",1.008,valid
+pasandh,"mjhe ye movie pasandh nhi aayi","मुझे ये मूवी पसंद नहीं आई",पसंद,"पसंद|पसन्द",0.777,valid
+psand,"mjhe ye movie psand nhi aayi","मुझे ये मूवी पसंद नहीं आई",पसंद,"पसंद|पसन्द",0.678,valid
+psnd,"mjhe ye movie psnd nhi aayi","मुझे ये मूवी प्सन्द नहीं आई",प्सन्द,"पसंद|पसन्द",0.709,manual_review
+pasnd,"mjhe ye movie pasnd nhi aayi","मुझे ये मूवी पसंद नहीं आई",पसंद,"पसंद|पसन्द",0.748,valid
+psndd,"mjhe ye movie psndd nhi aayi","मुझे ये मूवी प्सन्ध नहीं आई",प्सन्ध,"पसंद|पसन्द",0.671,manual_review
+samajh,"mujhe yeh baat samajh nahi aayi","मुझे यह बात समझ नहीं आई",समझ,समझ,0.981,valid
+smjh,"mujhe yeh baat smjh nahi aayi","मुझे यह बात समझ नहीं आई",समझ,समझ,0.712,valid
+matlab,"iska matlab mujhe nahi pata","इसका मतलब मुझे नहीं पता",मतलब,मतलब,0.742,valid
+mtlb,"iska mtlb mujhe nahi pata","इसका एमटीएलबी मुझे नहीं पता",एमटीएलबी,मतलब,0.666,manual_review
+galat,"yeh jawab galat hai","यह जवाब गलत है",गलत,गलत,0.704,valid
+glt,"yeh jawab glt hai","यह जवाब जी एल टी है","जी एल टी",गलत,0.636,manual_review
+zaroor,"mujhe zaroor aana hai","मुझे ज़रूर आना है",ज़रूर,"ज़रूर|ज़रूर",0.732,valid
+zrr,"mujhe zrr aana hai","मुझे ज़़़आरआर आना है",ज़़़आरआर,"ज़रूर|ज़रूर",0.674,manual_review
+kharab,"yeh phone kharab hai","यह फ़ोन ख़राब है",ख़राब,"खराब|ख़राब",0.713,valid
+khrb,"yeh phone khrb hai","यह फ़ोन खर्ब है",खर्ब,"खराब|ख़राब",0.691,manual_review

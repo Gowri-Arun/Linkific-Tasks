@@ -1,0 +1,19 @@
+id,task,raw_input,expected_sentiment,facts
+s01,sentiment,"ye movie bahut acchi hai, mast acting",positive,
+s02,sentiment,"service ekdum bakwaas thi",negative,
+s03,sentiment,"product theek hai, delivery kal hui",neutral,
+s04,sentiment,"mujhe ye phone pasand aaya",positive,
+s05,sentiment,"battery bilkul kharab hai",negative,
+s06,sentiment,"meeting 3 baje hai, link email mein hai",neutral,"3,email"
+s07,sentiment,"camera zabardast hai aur photos clear hain",positive,
+s08,sentiment,"app crash ho rahi hai, use nahi kar sakta",negative,
+s09,sentiment,"invoice ID A12-7 receive ho gaya",neutral,A12-7
+s10,sentiment,"offer value for money hai",positive,
+s11,sentiment,"support ne problem solve nahi ki",negative,
+s12,sentiment,"train Delhi se Mumbai 6 pm niklegi",neutral,"Delhi,Mumbai,6"
+g01,generation,"customer ko batao ki order #A12-7 kal deliver hoga",,"A12-7,kal"
+g02,generation,"is complaint ka polite jawab do: app baar baar crash ho rahi hai",,
+g03,generation,"ye sentence English mein explain karo: mujhe ye phone pasand nahi aaya",,
+u01,summarization,"meeting kal 3 baje hai aur Zoom link email mein hai",,"3,Zoom,email"
+u02,summarization,"invoice ID A12-7 approve ho gaya lekin payment Friday ko hoga",,"A12-7,Friday"
+u03,summarization,"train Delhi se Mumbai 6 pm niklegi aur ticket confirmed hai",,"Delhi,Mumbai,6"
