@@ -1,0 +1,16 @@
+id,category,question,reference_answer,supporting_evidence
+q01,direct,What does StandardScaler remove and scale to unit variance?,It removes the mean and scales features to unit variance,https://scikit-learn.org/stable/modules/preprocessing.html
+q02,direct,What loss is minimized by LogisticRegression?,Logistic regression minimizes log loss,https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+q03,direct,Which criterion is used by a decision tree classifier by default?,The default criterion is gini impurity,https://scikit-learn.org/stable/modules/tree.html
+q04,direct,What does LinearRegression fit?,It fits a linear model with coefficients to minimize residual sum of squares,https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares
+q05,direct,What does cross_val_score return?,It returns an array of scores for each cross-validation split,https://scikit-learn.org/stable/modules/cross_validation.html
+q06,paraphrase,How can I standardize variables so they are centered and normalized?,Use StandardScaler to center features and scale them to unit variance,https://scikit-learn.org/stable/modules/preprocessing.html
+q07,paraphrase,Which sklearn model gives probabilities for a binary outcome using a logistic link?,LogisticRegression is a classifier that models probabilities with logistic regression,https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+q08,paraphrase,How should I estimate performance repeatedly while holding out different folds?,Use cross-validation to fit and evaluate across multiple train-test splits,https://scikit-learn.org/stable/modules/cross_validation.html
+q09,paraphrase,What metric summarizes precision and recall with their harmonic mean?,The F1 score is the harmonic mean of precision and recall,https://scikit-learn.org/stable/modules/model_evaluation.html
+q10,conceptual,Why must scaling be learned only on training data before cross-validation?,Fitting preprocessing on all data leaks test-fold information; fit it on training data and apply it to held-out data,https://scikit-learn.org/stable/common_pitfalls.html#data-leakage
+q11,conceptual,When is accuracy a poor evaluation choice and what should be used for an imbalanced classifier?,Accuracy can be misleading for imbalanced classes; use metrics such as precision recall F1 or ROC AUC appropriate to the task,https://scikit-learn.org/stable/modules/model_evaluation.html
+q12,conceptual,How can I tune a model while avoiding optimistic test-set estimates?,Use cross-validation or a validation split for model selection and keep a separate test set for final evaluation,https://scikit-learn.org/stable/model_selection.html
+q13,unanswerable,What is the capital city of France?,INSUFFICIENT_EVIDENCE,
+q14,unanswerable,What learning rate should I use for a convolutional neural network?,INSUFFICIENT_EVIDENCE,
+q15,unanswerable,Who won the 2022 football World Cup?,INSUFFICIENT_EVIDENCE,
