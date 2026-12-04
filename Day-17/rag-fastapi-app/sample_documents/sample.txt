@@ -1,0 +1,6 @@
+Orion Project Brief
+
+The Orion project launches on 15 October 2026. Its project manager is Maya Chen.
+Orion has a budget of 2.4 million dollars and its primary goal is reducing warehouse packing time by 30 percent.
+
+Support hours are Monday through Friday from 09:00 to 17:00 UTC. Emergency incidents are handled by the on-call engineer.

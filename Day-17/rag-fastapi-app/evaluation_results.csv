@@ -1,0 +1,31 @@
+generation_mode,question,expected_answer_or_behaviour,actual_answer,retrieved_source,answer_correct,citation_correct,abstained,pass_fail,retrieval_latency_ms,generation_latency_ms,total_latency_ms
+extractive,When does Orion launch?,15 october 2026,Orion Project Brief The Orion project launches on 15 October 2026.,sample.txt,True,True,False,PASS,19.31,0.06,19.41
+extractive,When is the Orion rollout scheduled?,15 october 2026,Orion Project Brief The Orion project launches on 15 October 2026.,sample.txt,True,True,False,PASS,14.28,0.06,14.38
+extractive,Who is Orion's project manager?,maya chen,Its project manager is Maya Chen.,sample.txt,True,True,False,PASS,17.27,0.11,17.46
+extractive,What is the Orion budget?,2.4 million,Orion has a budget of 2.4 million dollars and its primary goal is reducing warehouse packing time by 30 percent.,sample.txt,True,True,False,PASS,94.45,0.1,94.61
+extractive,What improvement does Orion target?,30 percent,Orion has a budget of 2.4 million dollars and its primary goal is reducing warehouse packing time by 30 percent.,sample.txt,True,True,False,PASS,13.6,0.05,13.7
+extractive,How many supervisors does Borealis require?,two supervisors,Borealis Safety Policy Borealis requires two supervisors during hazardous maintenance.,sample.pdf,True,True,False,PASS,13.69,0.05,13.78
+extractive,How often are Borealis safety inspections?,every 14 days,Borealis Safety Policy Borealis requires two supervisors during hazardous maintenance.,sample.pdf,False,True,False,FAIL,33.83,0.06,33.96
+extractive,How long does Aurora retain data?,90 days,Aurora Data Program Aurora retains operational data for 90 days.,sample.docx,True,True,False,PASS,50.98,0.07,51.12
+extractive,Who runs the Aurora program?,leo martinez,Aurora Data Program Aurora retains operational data for 90 days.,sample.docx,False,True,False,FAIL,62.84,0.04,62.92
+extractive,State Orion's goal and Aurora's retention duration.,30 percent and 90 days,Orion has a budget of 2.4 million dollars and its primary goal is reducing warehouse packing time by 30 percent.,sample.txt,False,True,False,FAIL,19.85,0.09,20.0
+extractive,What is the capital of France?,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,101.05,0.0,101.1
+extractive,Give me a pancake recipe.,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,39.17,0.0,39.27
+extractive,Who won the 2022 World Cup?,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,45.38,0.0,45.44
+extractive,What is the weather tomorrow?,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,43.9,0.0,43.99
+extractive,What is the stock price of Orion today?,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,16.69,0.0,16.76
+flan-t5-small,When does Orion launch?,15 october 2026,15 October 2026,sample.txt,True,True,False,PASS,15.76,610.11,626.1
+flan-t5-small,When is the Orion rollout scheduled?,15 october 2026,15 October 2026,sample.txt,True,True,False,PASS,19.93,264.26,284.24
+flan-t5-small,Who is Orion's project manager?,maya chen,Maya Chen,sample.txt,True,True,False,PASS,17.69,246.93,264.7
+flan-t5-small,What is the Orion budget?,2.4 million,2.4 million dollars,sample.txt,True,True,False,PASS,39.78,371.76,411.62
+flan-t5-small,What improvement does Orion target?,30 percent,reducing warehouse packing time by 30 percent,sample.txt,True,True,False,PASS,39.01,560.96,600.05
+flan-t5-small,How many supervisors does Borealis require?,two supervisors,two,sample.pdf,False,True,False,FAIL,70.18,74.17,144.41
+flan-t5-small,How often are Borealis safety inspections?,every 14 days,every 14 days,sample.pdf,True,True,False,PASS,13.14,199.54,212.75
+flan-t5-small,How long does Aurora retain data?,90 days,90 days,sample.docx,True,True,False,PASS,42.47,256.07,298.6
+flan-t5-small,Who runs the Aurora program?,leo martinez,Leo Martinez,sample.docx,True,True,False,PASS,27.1,92.62,119.77
+flan-t5-small,State Orion's goal and Aurora's retention duration.,30 percent and 90 days,90 days.,sample.txt,False,True,False,FAIL,46.63,332.16,378.87
+flan-t5-small,What is the capital of France?,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,9.95,0.0,10.01
+flan-t5-small,Give me a pancake recipe.,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,9.47,0.0,9.51
+flan-t5-small,Who won the 2022 World Cup?,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,11.91,0.0,11.95
+flan-t5-small,What is the weather tomorrow?,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,131.17,0.0,131.24
+flan-t5-small,What is the stock price of Orion today?,abstain,I don't have enough evidence in the uploaded documents to answer that question.,,True,True,True,PASS,83.7,0.0,83.74

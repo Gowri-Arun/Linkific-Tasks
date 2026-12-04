@@ -1,0 +1,18 @@
+{
+  "info": {"name": "Day 17 Document RAG API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "base_url", "value": "http://127.0.0.1:8000"}, {"key": "document_id", "value": ""}],
+  "item": [
+    {"name": "Upload TXT", "request": {"method": "POST", "header": [], "body": {"mode": "formdata", "formdata": [{"key": "file", "type": "file", "src": "sample_documents/sample.txt"}]}, "url": "{{base_url}}/upload?chunk_size=128"}, "event": [{"listen": "test", "script": {"exec": ["pm.test('created', () => pm.response.to.have.status(201));", "const body = pm.response.json(); pm.expect(body.id).to.be.a('string'); pm.collectionVariables.set('document_id', body.id);"]}}]},
+    {"name": "Upload PDF", "request": {"method": "POST", "body": {"mode": "formdata", "formdata": [{"key": "file", "type": "file", "src": "sample_documents/sample.pdf"}]}, "url": "{{base_url}}/upload"}},
+    {"name": "Upload DOCX", "request": {"method": "POST", "body": {"mode": "formdata", "formdata": [{"key": "file", "type": "file", "src": "sample_documents/sample.docx"}]}, "url": "{{base_url}}/upload"}},
+    {"name": "Query", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"question\": \"When does Orion launch?\",\n  \"session_id\": \"postman-demo\"\n}"}, "url": "{{base_url}}/query"}, "event": [{"listen": "test", "script": {"exec": ["pm.test('grounded answer', () => pm.response.to.have.status(200));", "pm.expect(pm.response.json().citations.length).to.be.above(0);"]}}]},
+    {"name": "Streaming Query", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"question\":\"Who manages Orion?\",\"stream\":true,\"generation_mode\":\"flan-t5-small\"}"}, "url": "{{base_url}}/query"}},
+    {"name": "Unsupported Question", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"question\":\"What is the capital of France?\",\"relevance_threshold\":0.9}"}, "url": "{{base_url}}/query"}},
+    {"name": "Duplicate Upload", "request": {"method": "POST", "body": {"mode": "formdata", "formdata": [{"key": "file", "type": "file", "src": "sample_documents/sample.txt"}]}, "url": "{{base_url}}/upload"}},
+    {"name": "Invalid Upload", "request": {"method": "POST", "body": {"mode": "formdata", "formdata": [{"key": "file", "type": "file", "src": "sample_documents/invalid.pdf"}]}, "url": "{{base_url}}/upload"}},
+    {"name": "Documents", "request": {"method": "GET", "url": "{{base_url}}/documents"}},
+    {"name": "History", "request": {"method": "GET", "url": "{{base_url}}/history?session_id=postman-demo"}},
+    {"name": "Delete Document", "request": {"method": "DELETE", "url": "{{base_url}}/document/{{document_id}}"}, "event": [{"listen": "test", "script": {"exec": ["pm.test('deleted', () => pm.response.to.have.status(200));"]}}]},
+    {"name": "Query After Deletion", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"question\":\"When does Orion launch?\",\"relevance_threshold\":0.9}"}, "url": "{{base_url}}/query"}}
+  ]
+}
