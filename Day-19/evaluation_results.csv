@@ -1,0 +1,25 @@
+workflow,case_id,category,correct,failure_recovered,abstention_correct,retrieval_attempts,latency_ms,answer
+linear,factual-launch,Direct factual,True,False,True,1,0.161,Project Orion launches on 15 October 2026.
+linear,factual-manager,Direct factual,True,False,True,1,0.073,Maya Chen manages Project Orion.
+linear,ambiguous,Ambiguous,True,False,True,1,0.019,I don't have enough evidence to answer that.
+linear,followup-date,Conversational follow-up,False,False,False,1,0.015,I don't have enough evidence to answer that.
+linear,unsupported-capital,Unsupported,True,False,True,1,0.014,I don't have enough evidence to answer that.
+linear,unsupported-price,Unsupported,False,False,False,1,0.015,Project Orion launches on 15 October 2026.
+linear,transient-failure,Injected retriever failure,False,False,False,1,0.005,I don't have enough evidence to answer that.
+linear,two-failures,Injected retriever failure,False,False,False,1,0.002,I don't have enough evidence to answer that.
+linear,exhaustion,Retry exhaustion,True,False,True,1,0.001,I don't have enough evidence to answer that.
+linear,hours,Direct factual,True,False,True,1,0.015,The support desk is open from 09:00 to 17:00 UTC.
+linear,ambiguous-owner,Ambiguous,False,False,False,1,0.012,Maya Chen manages Project Orion.
+linear,unsupported-weather,Unsupported,True,False,True,1,0.012,I don't have enough evidence to answer that.
+conditional,factual-launch,Direct factual,True,False,True,1,21.939,Project Orion launches on 15 October 2026.
+conditional,factual-manager,Direct factual,True,False,True,1,12.644,Maya Chen manages Project Orion.
+conditional,ambiguous,Ambiguous,True,False,True,3,16.034,I don't have enough evidence to answer that.
+conditional,followup-date,Conversational follow-up,True,False,True,1,18.031,Project Orion launches on 15 October 2026.
+conditional,unsupported-capital,Unsupported,True,False,True,3,15.744,I don't have enough evidence to answer that.
+conditional,unsupported-price,Unsupported,True,False,True,3,16.362,I don't have enough evidence to answer that.
+conditional,transient-failure,Injected retriever failure,True,True,True,2,16.63,Maya Chen manages Project Orion.
+conditional,two-failures,Injected retriever failure,True,True,True,3,17.826,Project Atlas launches on 3 March 2027.
+conditional,exhaustion,Retry exhaustion,True,False,True,3,19.101,I don't have enough evidence to answer that.
+conditional,hours,Direct factual,True,False,True,1,12.785,The support desk is open from 09:00 to 17:00 UTC.
+conditional,ambiguous-owner,Ambiguous,True,False,True,3,16.85,I don't have enough evidence to answer that.
+conditional,unsupported-weather,Unsupported,True,False,True,3,16.976,I don't have enough evidence to answer that.
