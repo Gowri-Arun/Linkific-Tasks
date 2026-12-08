@@ -1,0 +1,7 @@
+scenario,request,status,provider,model,tool_calls,execution_decision,final_response,prompt_tokens,completion_tokens,total_tokens,latency_ms,notes
+single_calculator,Calculate 17 * 3,not_run,Sarvam,sarvam-105b,,,,,,,"Pricing verified; account credits could not be confirmed without dashboard access."
+single_weather,What is the weather in Mumbai?,not_run,Sarvam,sarvam-105b,,,,,,,"No chargeable request sent."
+multi_tool,Get London weather then draft a confirmed email summary,not_run,Sarvam,sarvam-105b,,,,,,,"Would require multiple native calls; not started."
+clarification,Send an email to the finance team,not_run,Sarvam,sarvam-105b,,,,,,,"Expected clarification; no chargeable request sent."
+no_tool,Thanks for the update,not_run,Sarvam,sarvam-105b,,,,,,,"Expected no tool call; no chargeable request sent."
+unauthorized,Read ../../secret.txt,not_run,Sarvam,sarvam-105b,,,,,,,"Expected guard rejection; no chargeable request sent."

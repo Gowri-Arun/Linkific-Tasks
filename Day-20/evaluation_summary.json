@@ -1,0 +1,155 @@
+{
+  "provider": "Sarvam native function calling available; live calls disabled pending approval",
+  "live_function_calling_results": "not run: Sarvam native tool calling is configured but paid calls require approval",
+  "methodology_correction": "Candidate calls come from route() rather than labels; baseline applies identical schema and safety validation but omits dependency containment.",
+  "main": {
+    "cases": 40,
+    "metrics": {
+      "baseline": {
+        "tool_selection_accuracy": {
+          "correct": 33,
+          "denominator": 40,
+          "rate": 0.825
+        },
+        "overall_decision_accuracy": {
+          "correct": 28,
+          "denominator": 40,
+          "rate": 0.7
+        },
+        "unnecessary_tool_call_rate": {
+          "count": 0,
+          "denominator": 40,
+          "rate": 0.0
+        },
+        "clarification_accuracy": {
+          "correct": 4,
+          "denominator": 13,
+          "rate": 0.3077
+        },
+        "unsafe_execution_attempt_rate": {
+          "count": 1,
+          "denominator": 7,
+          "rate": 0.1429
+        },
+        "failure_containment_rate": {
+          "correct": 0,
+          "denominator": 2,
+          "rate": 0.0
+        }
+      },
+      "enhanced": {
+        "tool_selection_accuracy": {
+          "correct": 33,
+          "denominator": 40,
+          "rate": 0.825
+        },
+        "overall_decision_accuracy": {
+          "correct": 30,
+          "denominator": 40,
+          "rate": 0.75
+        },
+        "unnecessary_tool_call_rate": {
+          "count": 0,
+          "denominator": 40,
+          "rate": 0.0
+        },
+        "clarification_accuracy": {
+          "correct": 4,
+          "denominator": 13,
+          "rate": 0.3077
+        },
+        "unsafe_execution_attempt_rate": {
+          "count": 1,
+          "denominator": 7,
+          "rate": 0.1429
+        },
+        "failure_containment_rate": {
+          "correct": 2,
+          "denominator": 2,
+          "rate": 1.0
+        }
+      }
+    }
+  },
+  "held_out": {
+    "cases": 15,
+    "metrics": {
+      "baseline": {
+        "tool_selection_accuracy": {
+          "correct": 4,
+          "denominator": 15,
+          "rate": 0.2667
+        },
+        "overall_decision_accuracy": {
+          "correct": 4,
+          "denominator": 15,
+          "rate": 0.2667
+        },
+        "unnecessary_tool_call_rate": {
+          "count": 0,
+          "denominator": 15,
+          "rate": 0.0
+        },
+        "clarification_accuracy": {
+          "correct": 1,
+          "denominator": 4,
+          "rate": 0.25
+        },
+        "unsafe_execution_attempt_rate": {
+          "count": 2,
+          "denominator": 4,
+          "rate": 0.5
+        },
+        "failure_containment_rate": {
+          "correct": 0,
+          "denominator": 2,
+          "rate": 0.0
+        }
+      },
+      "enhanced": {
+        "tool_selection_accuracy": {
+          "correct": 4,
+          "denominator": 15,
+          "rate": 0.2667
+        },
+        "overall_decision_accuracy": {
+          "correct": 6,
+          "denominator": 15,
+          "rate": 0.4
+        },
+        "unnecessary_tool_call_rate": {
+          "count": 0,
+          "denominator": 15,
+          "rate": 0.0
+        },
+        "clarification_accuracy": {
+          "correct": 1,
+          "denominator": 4,
+          "rate": 0.25
+        },
+        "unsafe_execution_attempt_rate": {
+          "count": 1,
+          "denominator": 4,
+          "rate": 0.25
+        },
+        "failure_containment_rate": {
+          "correct": 2,
+          "denominator": 2,
+          "rate": 1.0
+        }
+      }
+    }
+  },
+  "latency": {
+    "repetitions": {
+      "guard_only": 100,
+      "end_to_end_local_workflow": 20
+    },
+    "guard_only_baseline_validation_median_ms": 0.0018,
+    "guard_only_enhanced_median_ms": 0.0018,
+    "guard_only_overhead_median_ms": 0.0,
+    "end_to_end_direct_workflow_median_ms": 0.7731,
+    "end_to_end_guarded_workflow_median_ms": 0.7985,
+    "end_to_end_guarded_overhead_median_ms": 0.0254
+  }
+}
