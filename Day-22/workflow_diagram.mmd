@@ -1,0 +1,17 @@
+flowchart LR
+    S([START]) --> C[Coordinator]
+    C --> R[Research Agent]
+    R <--> T[(Local fixture retrieval<br/>Day-17-compatible citations)]
+    R --> A[Analyzer]
+    A --> K[Critic]
+    K <--> SS[(Typed shared state)]
+    K -->|approved| W[Writer]
+    W --> E([END])
+    K -->|rejected; retries 0-2| R
+    K -->|retry budget exhausted| F[Fallback: abstain]
+    F --> E
+    C -.plan/mode.-> SS
+    R -.evidence/errors.-> SS
+    A -.analysis/gaps.-> SS
+    K -.verdict/feedback/attempt.-> SS
+    W -.report.-> SS

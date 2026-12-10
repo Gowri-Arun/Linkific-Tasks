@@ -1,0 +1,14 @@
+# Responsibility Matrix
+
+| Agent | Primary responsibility | Inputs | Outputs | Dependencies / tools | State read | State written | Communication flow | Failure handling |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Coordinator | Turn the request into a bounded research plan. | Original query | Three-step plan, initial retrieval query, offline mode | None | `original_query` | `research_plan`, `retrieval_query`, `attempt_counter`, `model_execution_mode`, `errors`, `execution_trace` | START -> Research Agent | Records empty-query issue; workflow still reaches bounded fallback. |
+| Research Agent | Retrieve passages and preserve Day-17-style source fields. | Query, critic feedback, retry count | `document_id`, file name, chunk id, excerpt, relevance | `LocalDocumentRetriever`; independent `sample_data/` fixture | `retrieval_query`, `critic_feedback`, `attempt_counter` | `evidence`, `retrieval_query`, `errors`, `execution_trace` | Coordinator/Critic -> Analyzer | Catches tool exceptions, returns empty evidence, and makes a feedback-marked retry query. |
+| Analyzer | Measure evidence coverage and explain gaps. | Original query and evidence | Grounding analysis | Lexical term matcher | `original_query`, `evidence` | `analysis`, `execution_trace` | Research Agent -> Critic | Rejects ambiguous references and malformed evidence rather than inventing analysis. |
+| Critic | Gate writing on relevance and citation validity. | Evidence, analysis, prior attempts | Structured verdict and feedback | Validation rules only; no generative claims | `evidence`, `analysis`, `attempt_counter`, `errors` | `critic_verdict`, `critic_feedback`, `attempt_counter`, `execution_trace` | Analyzer -> Writer or Research Agent/Fallback | Limits to two retries after the first attempt; rejects invalid citations. |
+| Writer | Create a concise report only from approved evidence. | Question, evidence, analysis | Final report with source labels | Extractive formatting | `original_query`, `evidence`, `analysis` | `final_report`, `abstained`, `execution_trace` | Critic -> END | Is reachable only after critic approval. |
+| Fallback | Return an explicit abstention after bounded failure. | Query and critic feedback | Abstention report | None | `original_query`, `critic_feedback` | `final_report`, `evidence`, `abstained`, `critic_verdict`, `execution_trace` | Critic -> END | Clears unsafe/invalid evidence and terminates. |
+
+## Boundaries
+
+The Research Agent owns retrieval but does not decide whether it is sufficient. The Analyzer can describe coverage but cannot approve an answer. The Critic alone routes the graph and increments retries. The Writer cannot retrieve or add citations; it only formats citations received in shared state. These boundaries avoid overlapping authority and make a rejected answer impossible to write.
