@@ -1,0 +1,616 @@
+{
+  "run_metadata": {
+    "query": "When does Project Orion launch?",
+    "execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+    "agent_count": 5,
+    "communication_steps": 5,
+    "wall_clock_ms": 34.184
+  },
+  "communications": [
+    {
+      "step": 1,
+      "agent": "coordinator",
+      "input_state": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [],
+        "errors": []
+      },
+      "output_delta": {
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": [],
+        "errors": [],
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          }
+        ]
+      },
+      "state_after": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          }
+        ],
+        "errors": [],
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": []
+      }
+    },
+    {
+      "step": 2,
+      "agent": "researcher",
+      "input_state": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          }
+        ],
+        "errors": [],
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": []
+      },
+      "output_delta": {
+        "evidence": [
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Orion launches on 15 October 2026.",
+            "relevance": 1.0
+          },
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 1,
+            "excerpt": "Maya Chen manages Project Orion.",
+            "relevance": 0.667
+          },
+          {
+            "document_id": "borealis",
+            "document_name": "borealis.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Borealis requires two supervisors.",
+            "relevance": 0.333
+          }
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Research Agent",
+            "latency_ms": 12.608,
+            "decision": "3 sources"
+          }
+        ]
+      },
+      "state_after": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          },
+          {
+            "agent": "Research Agent",
+            "latency_ms": 12.608,
+            "decision": "3 sources"
+          }
+        ],
+        "errors": [],
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": [
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Orion launches on 15 October 2026.",
+            "relevance": 1.0
+          },
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 1,
+            "excerpt": "Maya Chen manages Project Orion.",
+            "relevance": 0.667
+          },
+          {
+            "document_id": "borealis",
+            "document_name": "borealis.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Borealis requires two supervisors.",
+            "relevance": 0.333
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "agent": "analyzer",
+      "input_state": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          },
+          {
+            "agent": "Research Agent",
+            "latency_ms": 12.608,
+            "decision": "3 sources"
+          }
+        ],
+        "errors": [],
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": [
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Orion launches on 15 October 2026.",
+            "relevance": 1.0
+          },
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 1,
+            "excerpt": "Maya Chen manages Project Orion.",
+            "relevance": 0.667
+          },
+          {
+            "document_id": "borealis",
+            "document_name": "borealis.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Borealis requires two supervisors.",
+            "relevance": 0.333
+          }
+        ]
+      },
+      "output_delta": {
+        "analysis": "Retrieved 3 cited passages; lexical evidence coverage=1.00.",
+        "execution_trace": [
+          {
+            "agent": "Analyzer",
+            "latency_ms": 0.211,
+            "decision": "sufficient"
+          }
+        ]
+      },
+      "state_after": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          },
+          {
+            "agent": "Research Agent",
+            "latency_ms": 12.608,
+            "decision": "3 sources"
+          },
+          {
+            "agent": "Analyzer",
+            "latency_ms": 0.211,
+            "decision": "sufficient"
+          }
+        ],
+        "errors": [],
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": [
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Orion launches on 15 October 2026.",
+            "relevance": 1.0
+          },
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 1,
+            "excerpt": "Maya Chen manages Project Orion.",
+            "relevance": 0.667
+          },
+          {
+            "document_id": "borealis",
+            "document_name": "borealis.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Borealis requires two supervisors.",
+            "relevance": 0.333
+          }
+        ],
+        "analysis": "Retrieved 3 cited passages; lexical evidence coverage=1.00."
+      }
+    },
+    {
+      "step": 4,
+      "agent": "critic",
+      "input_state": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          },
+          {
+            "agent": "Research Agent",
+            "latency_ms": 12.608,
+            "decision": "3 sources"
+          },
+          {
+            "agent": "Analyzer",
+            "latency_ms": 0.211,
+            "decision": "sufficient"
+          }
+        ],
+        "errors": [],
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": [
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Orion launches on 15 October 2026.",
+            "relevance": 1.0
+          },
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 1,
+            "excerpt": "Maya Chen manages Project Orion.",
+            "relevance": 0.667
+          },
+          {
+            "document_id": "borealis",
+            "document_name": "borealis.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Borealis requires two supervisors.",
+            "relevance": 0.333
+          }
+        ],
+        "analysis": "Retrieved 3 cited passages; lexical evidence coverage=1.00."
+      },
+      "output_delta": {
+        "critic_verdict": "approved",
+        "critic_feedback": "Evidence is relevant and citations are valid.",
+        "execution_trace": [
+          {
+            "agent": "Critic",
+            "latency_ms": 0.222,
+            "decision": "approved"
+          }
+        ]
+      },
+      "state_after": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          },
+          {
+            "agent": "Research Agent",
+            "latency_ms": 12.608,
+            "decision": "3 sources"
+          },
+          {
+            "agent": "Analyzer",
+            "latency_ms": 0.211,
+            "decision": "sufficient"
+          },
+          {
+            "agent": "Critic",
+            "latency_ms": 0.222,
+            "decision": "approved"
+          }
+        ],
+        "errors": [],
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": [
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Orion launches on 15 October 2026.",
+            "relevance": 1.0
+          },
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 1,
+            "excerpt": "Maya Chen manages Project Orion.",
+            "relevance": 0.667
+          },
+          {
+            "document_id": "borealis",
+            "document_name": "borealis.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Borealis requires two supervisors.",
+            "relevance": 0.333
+          }
+        ],
+        "analysis": "Retrieved 3 cited passages; lexical evidence coverage=1.00.",
+        "critic_verdict": "approved",
+        "critic_feedback": "Evidence is relevant and citations are valid."
+      }
+    },
+    {
+      "step": 5,
+      "agent": "writer",
+      "input_state": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          },
+          {
+            "agent": "Research Agent",
+            "latency_ms": 12.608,
+            "decision": "3 sources"
+          },
+          {
+            "agent": "Analyzer",
+            "latency_ms": 0.211,
+            "decision": "sufficient"
+          },
+          {
+            "agent": "Critic",
+            "latency_ms": 0.222,
+            "decision": "approved"
+          }
+        ],
+        "errors": [],
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": [
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Orion launches on 15 October 2026.",
+            "relevance": 1.0
+          },
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 1,
+            "excerpt": "Maya Chen manages Project Orion.",
+            "relevance": 0.667
+          },
+          {
+            "document_id": "borealis",
+            "document_name": "borealis.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Borealis requires two supervisors.",
+            "relevance": 0.333
+          }
+        ],
+        "analysis": "Retrieved 3 cited passages; lexical evidence coverage=1.00.",
+        "critic_verdict": "approved",
+        "critic_feedback": "Evidence is relevant and citations are valid."
+      },
+      "output_delta": {
+        "final_report": "## Research Report\n\n**Question:** When does Project Orion launch?\n\n**Answer:** Project Orion launches on 15 October 2026.\n\n**Evidence:** [orion.txt#0]; [orion.txt#1]; [borealis.txt#0]\n\n**Analysis:** Retrieved 3 cited passages; lexical evidence coverage=1.00.",
+        "abstained": false,
+        "execution_trace": [
+          {
+            "agent": "Writer",
+            "latency_ms": 0.016,
+            "decision": "grounded report"
+          }
+        ]
+      },
+      "state_after": {
+        "original_query": "When does Project Orion launch?",
+        "execution_trace": [
+          {
+            "agent": "Coordinator",
+            "latency_ms": 0.025,
+            "decision": "planned"
+          },
+          {
+            "agent": "Research Agent",
+            "latency_ms": 12.608,
+            "decision": "3 sources"
+          },
+          {
+            "agent": "Analyzer",
+            "latency_ms": 0.211,
+            "decision": "sufficient"
+          },
+          {
+            "agent": "Critic",
+            "latency_ms": 0.222,
+            "decision": "approved"
+          },
+          {
+            "agent": "Writer",
+            "latency_ms": 0.016,
+            "decision": "grounded report"
+          }
+        ],
+        "errors": [],
+        "research_plan": [
+          "Identify key document terms",
+          "Retrieve cited passages",
+          "Check grounding before writing"
+        ],
+        "retrieval_query": "When does Project Orion launch?",
+        "attempt_counter": 0,
+        "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+        "evidence": [
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Orion launches on 15 October 2026.",
+            "relevance": 1.0
+          },
+          {
+            "document_id": "orion",
+            "document_name": "orion.txt",
+            "chunk_id": 1,
+            "excerpt": "Maya Chen manages Project Orion.",
+            "relevance": 0.667
+          },
+          {
+            "document_id": "borealis",
+            "document_name": "borealis.txt",
+            "chunk_id": 0,
+            "excerpt": "Project Borealis requires two supervisors.",
+            "relevance": 0.333
+          }
+        ],
+        "analysis": "Retrieved 3 cited passages; lexical evidence coverage=1.00.",
+        "critic_verdict": "approved",
+        "critic_feedback": "Evidence is relevant and citations are valid.",
+        "final_report": "## Research Report\n\n**Question:** When does Project Orion launch?\n\n**Answer:** Project Orion launches on 15 October 2026.\n\n**Evidence:** [orion.txt#0]; [orion.txt#1]; [borealis.txt#0]\n\n**Analysis:** Retrieved 3 cited passages; lexical evidence coverage=1.00.",
+        "abstained": false
+      }
+    }
+  ],
+  "final_state": {
+    "original_query": "When does Project Orion launch?",
+    "execution_trace": [
+      {
+        "agent": "Coordinator",
+        "latency_ms": 0.025,
+        "decision": "planned"
+      },
+      {
+        "agent": "Research Agent",
+        "latency_ms": 12.608,
+        "decision": "3 sources"
+      },
+      {
+        "agent": "Analyzer",
+        "latency_ms": 0.211,
+        "decision": "sufficient"
+      },
+      {
+        "agent": "Critic",
+        "latency_ms": 0.222,
+        "decision": "approved"
+      },
+      {
+        "agent": "Writer",
+        "latency_ms": 0.016,
+        "decision": "grounded report"
+      }
+    ],
+    "errors": [],
+    "research_plan": [
+      "Identify key document terms",
+      "Retrieve cited passages",
+      "Check grounding before writing"
+    ],
+    "retrieval_query": "When does Project Orion launch?",
+    "attempt_counter": 0,
+    "model_execution_mode": "offline-deterministic-extractive (live Sarvam not_run)",
+    "evidence": [
+      {
+        "document_id": "orion",
+        "document_name": "orion.txt",
+        "chunk_id": 0,
+        "excerpt": "Project Orion launches on 15 October 2026.",
+        "relevance": 1.0
+      },
+      {
+        "document_id": "orion",
+        "document_name": "orion.txt",
+        "chunk_id": 1,
+        "excerpt": "Maya Chen manages Project Orion.",
+        "relevance": 0.667
+      },
+      {
+        "document_id": "borealis",
+        "document_name": "borealis.txt",
+        "chunk_id": 0,
+        "excerpt": "Project Borealis requires two supervisors.",
+        "relevance": 0.333
+      }
+    ],
+    "analysis": "Retrieved 3 cited passages; lexical evidence coverage=1.00.",
+    "critic_verdict": "approved",
+    "critic_feedback": "Evidence is relevant and citations are valid.",
+    "final_report": "## Research Report\n\n**Question:** When does Project Orion launch?\n\n**Answer:** Project Orion launches on 15 October 2026.\n\n**Evidence:** [orion.txt#0]; [orion.txt#1]; [borealis.txt#0]\n\n**Analysis:** Retrieved 3 cited passages; lexical evidence coverage=1.00.",
+    "abstained": false,
+    "wall_clock_ms": 34.184
+  },
+  "final_response": "## Research Report\n\n**Question:** When does Project Orion launch?\n\n**Answer:** Project Orion launches on 15 October 2026.\n\n**Evidence:** [orion.txt#0]; [orion.txt#1]; [borealis.txt#0]\n\n**Analysis:** Retrieved 3 cited passages; lexical evidence coverage=1.00."
+}

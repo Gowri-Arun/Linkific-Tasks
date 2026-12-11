@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant U as User
+    participant C as Coordinator
+    participant R as Research Agent
+    participant A as Analyzer
+    participant K as Critic
+    participant W as Writer/Fallback
+    U->>C: original_query
+    C->>R: research_plan, retrieval_query, attempt_counter=0
+    R->>A: evidence or retrieval error
+    A->>K: analysis and evidence coverage
+    alt approved citations
+        K->>W: approved shared state
+        W-->>U: grounded final report
+    else rejected and retry <= 2
+        K->>R: critic_feedback, increment attempt_counter
+    else retry budget exhausted
+        K->>W: fallback route
+        W-->>U: evidence-free abstention
+    end

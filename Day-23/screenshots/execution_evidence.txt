@@ -1,0 +1,6 @@
+Day-23 genuine execution evidence
+Request: When does Project Orion launch?
+Mode: offline-deterministic-extractive (live Sarvam not_run)
+Steps: 5; wall clock: 34.184 ms
+Route: coordinator -> researcher -> analyzer -> critic -> writer
+Final answer: Project Orion launches on 15 October 2026.

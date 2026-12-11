@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
+  <style>text{font-family:Arial,sans-serif;font-size:14px;fill:#172033}.small{font-size:12px}.actor{font-weight:bold}.line{stroke:#64748b;stroke-width:1.4;stroke-dasharray:5 4}.arrow{stroke:#2563eb;stroke-width:2;fill:none}.alt{fill:#f8fafc;stroke:#94a3b8}</style>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#2563eb"/></marker></defs>
+  <text x="35" y="28" class="actor">User</text><text x="190" y="28" class="actor">Coordinator</text><text x="380" y="28" class="actor">Research Agent</text><text x="580" y="28" class="actor">Analyzer</text><text x="730" y="28" class="actor">Critic</text><text x="870" y="28" class="actor">Writer</text>
+  <g class="line"><path d="M55 40V405"/><path d="M230 40V405"/><path d="M435 40V405"/><path d="M620 40V405"/><path d="M765 40V405"/><path d="M910 40V405"/></g>
+  <path class="arrow" marker-end="url(#a)" d="M55 75H230"/><text x="78" y="67">original query</text>
+  <path class="arrow" marker-end="url(#a)" d="M230 120H435"/><text x="258" y="112">plan + retrieval query</text>
+  <path class="arrow" marker-end="url(#a)" d="M435 165H620"/><text x="470" y="157">cited evidence</text>
+  <path class="arrow" marker-end="url(#a)" d="M620 210H765"/><text x="638" y="202">analysis + coverage</text>
+  <rect class="alt" x="150" y="235" width="795" height="145" rx="5"/><text x="165" y="257" class="small">approved</text>
+  <path class="arrow" marker-end="url(#a)" d="M765 280H910"/><text x="780" y="272">approved state</text><path class="arrow" marker-end="url(#a)" d="M910 320H55"/><text x="375" y="312">grounded report</text>
+  <text x="165" y="352" class="small">rejected: critic feedback returns to Research Agent; after 3 failures, route to fallback abstention</text>
+</svg>
