@@ -1,0 +1,7 @@
+Local FastAPI TestClient benchmark, 20 sequential POST /query requests:
+requests=20
+success_rate=100.0%
+median_ms=39.835
+p95_ms=140.718
+
+This measures in-process local API execution, not network or container latency.

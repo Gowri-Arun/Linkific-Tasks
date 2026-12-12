@@ -1,0 +1,9 @@
+area,baseline,enhanced,notes
+testing,PASS,PASS,"Day-24: 14 passing unit/API tests and 95% coverage (102 statements, 5 missed)"
+logging,PARTIAL,PASS,"Trace evidence existed; JSON request logging now includes timestamp, severity, request ID, duration"
+configuration,PARTIAL,PASS,"Validated environment settings and safe offline default added"
+docker,FAIL,PASS,"Cached image started as non-root appuser; /health and multi-agent /query each returned HTTP 200"
+documentation,PASS,PASS,"Deployment, operations, and evidence documentation added"
+security,PARTIAL,PASS,".env exclusion, example without secrets, input bounds, and safe 500 response added"
+monitoring,FAIL,PASS,"Health, readiness, request/error/average-latency metrics added"
+checklist_score,50.0%,100.0%,"Equal weights: PASS=1 PARTIAL=0.5 FAIL/NOT VERIFIED=0; checklist score only, not production certification"

@@ -1,0 +1,6 @@
+Checklist-based readiness score (not production certification)
+
+Baseline  50.0%  [#####-----]
+Enhanced  85.7%  [#########-]
+
+Docker remains NOT VERIFIED at this point; see production_readiness_report.md.

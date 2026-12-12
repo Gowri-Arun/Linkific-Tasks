@@ -1,0 +1,10 @@
+Command: docker build -f Day-24/Dockerfile -t day24-api .
+Time limit: 30 seconds
+Result: PASS
+
+Initial build exposed a missing Day-22 runtime dependency, which was corrected
+by adding the reused Day-22 directory to the image. A cached rebuild completed
+within 60 seconds. `docker run` started the image; GET /health returned
+{"status":"ok"}; `docker inspect` reported `appuser running`. A subsequent
+containerized POST /query for "Who leads Aurora?" returned HTTP 200 with the
+Leo Martinez answer; middleware reported 30.523 ms.

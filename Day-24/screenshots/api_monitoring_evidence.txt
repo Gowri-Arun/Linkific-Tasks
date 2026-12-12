@@ -1,0 +1,15 @@
+Actual local TestClient response (trace abbreviated only in this evidence file):
+
+POST /query {"query":"Who leads Aurora?"} -> 200
+{
+  "ok": true,
+  "abstained": false,
+  "answer": "The Aurora program is led by Leo Martinez.",
+  "mode": "offline-deterministic-extractive (live Sarvam not_run)"
+}
+
+Structured log sample:
+{"timestamp":"2026-12-12T07:05:28.968771+00:00","severity":"INFO","request_id":"986a973c-8752-4367-b83e-32213fdd5945","method":"POST","path":"/query","status":200,"duration_ms":132.225}
+
+GET /metrics after benchmark:
+{"request_count":21,"error_count":0,"average_latency_ms":50.127}

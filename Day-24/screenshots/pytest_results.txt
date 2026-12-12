@@ -1,0 +1,6 @@
+Command: pytest -q
+
+..............                                                           [100%]
+14 passed, 1 warning in 1.90s
+
+Warning was a third-party Starlette PendingDeprecationWarning for python_multipart.

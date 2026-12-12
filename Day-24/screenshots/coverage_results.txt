@@ -1,0 +1,12 @@
+Command:
+pytest -q --cov=main --cov=config --cov=logging_config --cov=monitoring --cov-report=term-missing
+
+Name                Stmts   Miss  Cover   Missing
+config.py              23      2    91%   12-13
+logging_config.py      13      0   100%
+main.py                49      3    94%   38-40
+monitoring.py          17      0   100%
+TOTAL                 102      5    95%
+
+14 passed, 1 warning in 1.80s
+Warning: Starlette formparsers.py PendingDeprecationWarning for python_multipart.
