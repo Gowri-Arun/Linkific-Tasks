@@ -1,0 +1,6 @@
+provider,model_id,question_id,variant,latency_ms,input_tokens,output_tokens,error,correct,output_assessment,projected_cost_usd,output_tokens_per_second
+Gemini,gemini-3.5-flash-lite,factual_1,constraint_preserving,1726,34,6,,0,incorrect_output_not_retained,2.52e-05,3.48
+Gemini,gemini-3.5-flash-lite,factual_2,constraint_preserving,872,35,8,,0,incorrect_output_not_retained,3.05e-05,9.17
+Gemini,gemini-3.5-flash-lite,factual_3,constraint_preserving,2787,37,6,,0,incorrect_output_not_retained,2.61e-05,2.15
+Gemini,gemini-3.5-flash-lite,factual_4,constraint_preserving,1169,39,4,,1,exact_match,2.17e-05,3.42
+Gemini,gemini-3.5-flash-lite,factual_5,constraint_preserving,1111,31,7,,0,incorrect_output_not_retained,2.6799999999999998e-05,6.3

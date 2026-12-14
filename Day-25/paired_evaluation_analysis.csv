@@ -1,0 +1,3 @@
+configuration,matched_successful_questions,question_count,accuracy,input_tokens,output_tokens,projected_cost_usd
+original,factual_1|factual_2|factual_3|factual_4|factual_5|reasoning_1|reasoning_2|reasoning_3,8,1.0,409,16,0.0001627
+naive_compression,factual_1|factual_2|factual_3|factual_4|factual_5|reasoning_1|reasoning_2|reasoning_3,8,0.375,265,53,0.000212
