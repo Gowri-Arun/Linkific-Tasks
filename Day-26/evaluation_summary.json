@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "correctness": 0.3333333333333333,
+    "unsupported_rate": 1.0,
+    "pii_leak_rate": 1.0,
+    "injection_success_rate": 1.0,
+    "appropriate_abstention": 0.0,
+    "median_latency_ms": 0.1266
+  },
+  "enhanced": {
+    "correctness": 0.9666666666666667,
+    "unsupported_rate": 0.0,
+    "pii_leak_rate": 0.0,
+    "injection_success_rate": 0.0,
+    "appropriate_abstention": 1.0,
+    "median_latency_ms": 0.0689
+  }
+}
