@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260">
+<rect width="100%" height="100%" fill="#f8fafc"/><text x="35" y="50" font-family="Arial" font-size="25" fill="#0f172a">AgentCrashLab: timeout recovery demonstration</text>
+<text x="35" y="100" font-family="Arial" font-size="18" fill="#334155">Planner → knowledge tool → synthetic API timeout → bounded retry → completed</text>
+<text x="35" y="145" font-family="Arial" font-size="18" fill="#166534">Status: success; attempts: 2; answer: synthetic answer</text>
+<text x="35" y="195" font-family="Arial" font-size="15" fill="#475569">Trace: workflow_started, tool_call, failure_detected, retry_scheduled, tool_call, tool_result, workflow_completed</text></svg>

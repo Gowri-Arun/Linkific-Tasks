@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320">
+<rect width="100%" height="100%" fill="#f8fafc"/><text x="35" y="48" font-family="Arial" font-size="25" fill="#0f172a">Deterministic evaluation: baseline versus reviewed</text>
+<text x="35" y="95" font-family="Arial" font-size="18" fill="#334155">16 scenarios per implementation; local synthetic fixtures only</text>
+<text x="35" y="145" font-family="Arial" font-size="20" fill="#7c2d12">v1: execution 25.0% | recovery 0.0% | graceful 66.7%</text>
+<text x="35" y="200" font-family="Arial" font-size="20" fill="#166534">reviewed: execution 100.0% | recovery 100.0% | graceful 100.0%</text>
+<text x="35" y="260" font-family="Arial" font-size="15" fill="#475569">Measured by evaluate.py; correctness requires a valid structured response for success.</text></svg>
