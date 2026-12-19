@@ -1,25 +1,538 @@
-document.head.insertAdjacentHTML('beforeend',`<style>.workflow-demo{padding:38px 0;border-bottom:1px solid var(--line)}.workflow-controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:22px 0}.workflow-controls label{display:grid;gap:7px;color:var(--muted);font:11px ui-monospace,monospace}.workflow-controls select{background:#171d24;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:10px}.workflow-pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0}.workflow-stage{min-height:84px;border:1px solid var(--line);padding:12px;border-radius:6px;color:var(--muted);position:relative}.workflow-stage:after{content:'→';position:absolute;right:-10px;top:31px;color:var(--muted);z-index:2}.workflow-stage:last-child:after{display:none}.workflow-stage b{display:block;color:var(--text);font-size:12px}.workflow-stage small{display:block;margin-top:7px;font:10px ui-monospace,monospace}.workflow-stage.success{border-color:var(--green);background:#10251d}.workflow-stage.failed{border-color:var(--red);background:#2a1519}.workflow-stage.retry{border-color:var(--amber);background:#2c2414}.workflow-results{margin-top:18px}.workflow-result{padding:10px 0;border-bottom:1px solid var(--line)}@media(max-width:700px){.workflow-pipeline{grid-template-columns:1fr}.workflow-stage:after{content:'↓';right:50%;top:auto;bottom:-14px}.workflow-demo{padding-top:28px}}</style>`);
-document.querySelector('main').insertAdjacentHTML('afterbegin',`<section id="workflowDemo" class="workflow-demo"><div class="section-title"><div><p class="eyebrow">LIVE / SIMULATED AGENT WORKFLOW</p><h2>Agent Workflow Reliability Demo</h2></div><span class="note">Synthetic data · pacing is not measured latency</span></div><p class="sub">Request: “Research a company's financial performance and generate a summary.” Simulated workflow only: no live LLM or external API.</p><div class="workflow-controls"><label>Failure injection<select id="workflowFailure"><option value="success">No Failure</option><option value="api_timeout">API Timeout</option><option value="tool_failure">Tool Failure</option><option value="invalid_response">Invalid Response</option></select></label><label class="toggle"><input id="workflowSafeguards" type="checkbox" checked> Reliability safeguards</label><button id="workflowRun" class="primary">Run Workflow <span>→</span></button><button id="workflowReset">Reset</button></div><div id="workflowPipeline" class="workflow-pipeline"></div><div class="grid two workflow-results"><article><h3>Live execution timeline</h3><div id="workflowTimeline" class="empty">Awaiting workflow execution.</div></article><article><h3>Baseline vs safeguarded</h3><div id="workflowComparison" class="empty">Run a scenario to compare execution modes.</div></article></div><article><h3>Final simulated report</h3><div id="workflowReport" class="empty">Clearly labelled synthetic financial data will appear here.</div></article></section>`);
-const workflowStages=['Understand user request','Plan research tasks','Retrieve financial information','Validate retrieved information','Generate final report'];
-function renderWorkflow(data){const failure=data.detected_failures[0];workflowPipeline.innerHTML=workflowStages.map((stage,index)=>{const done=data.stages.includes(stage);const failed=!done&&index===2&&data.status!=='success';const retry=done&&failure&&index===2&&data.attempts>1;return `<div class="workflow-stage ${failed?'failed':retry?'retry':done?'success':''}"><b>${index+1}. ${stage}</b><small>${failed?'stopped':retry?'recovered after retry':done?'complete':'pending'}</small></div>`}).join('');workflowTimeline.innerHTML=data.logs.map(log=>`<div class="workflow-result">${label(log.event)} · attempt ${log.attempt||1}</div>`).join('');workflowReport.innerHTML=`<b>${data.status.toUpperCase()}</b> · ${data.attempts} attempt(s) · completed ${data.stages.length}/5 stages<br><span class="small">Detected: ${data.detected_failures.join(', ')||'none'} · ${data.report}</span>`;workflowComparison.innerHTML=`<div class="workflow-result"><b>${data.mode==='baseline'?'Baseline':'Safeguarded'} execution</b><br>${data.status.toUpperCase()} · ${data.attempts} attempt(s)</div><div class="workflow-result">Safeguards validate responses, retry only bounded failures, and stop before report generation when recovery is exhausted.</div>`}
-function resetWorkflow(){workflowPipeline.innerHTML=workflowStages.map((stage,index)=>`<div class="workflow-stage"><b>${index+1}. ${stage}</b><small>pending</small></div>`).join('');workflowTimeline.textContent='Awaiting workflow execution.';workflowTimeline.className='empty';workflowComparison.textContent='Run a scenario to compare execution modes.';workflowReport.textContent='Clearly labelled synthetic financial data will appear here.'}
-document.querySelector('#workflowRun').onclick=async()=>{const button=workflowRun;button.disabled=true;button.textContent='Executing…';try{const result=await request('/api/workflow',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({failure_type:workflowFailure.value,safeguards:workflowSafeguards.checked})});renderWorkflow(result)}catch(error){workflowReport.textContent=`Workflow request failed: ${error.message}`}finally{button.disabled=false;button.innerHTML='Run Workflow <span>→</span>'}};document.querySelector('#workflowReset').onclick=resetWorkflow;resetWorkflow();
-let evaluationData;
-let dashboardRequest = 0;
-let runRequest = 0;
-const label = value => value.replaceAll('_', ' ');
-async function request(url, options) { const res = await fetch(url, options); if (!res.ok) throw new Error((await res.json()).detail || 'Request failed'); return res.json(); }
-function metric(title, value, detail) { return `<div class="metric"><label>${title}</label><strong>${value.toFixed(1)}%</strong><span>${detail}</span></div>`; }
-function renderDashboard(data) { const e=data.enhanced; document.querySelector('#metrics').innerHTML=metric('Execution correctness',e.execution_correctness,'valid final response')+metric('Failure recovery rate',e.recovery_success,'recoverable fixtures')+metric('Graceful termination',e.graceful_failure_handling,'exhausted fixtures')+`<div class="metric"><label>Total scenarios evaluated</label><strong>${data.scenario_count}</strong><span>per implementation</span></div>`; const fields=[['Execution', 'execution_correctness'],['Recovery','recovery_success'],['Graceful','graceful_failure_handling']]; document.querySelector('#comparison').innerHTML=fields.map(([name,key])=>`<div><span>${name}</span><span class="bar baseline"><i style="width:${data.baseline[key]}%"></i></span><span>${data.baseline[key].toFixed(1)}%</span><span></span><span class="bar"><i style="width:${e[key]}%"></i></span><span>${e[key].toFixed(1)}%</span></div>`).join('')+'<p class="empty">Top row: baseline v1 · Bottom row: reviewed implementation</p>'; const max=Math.max(...Object.values(data.distribution)); document.querySelector('#distribution').innerHTML=Object.entries(data.distribution).map(([k,v])=>`<div style="height:${v/max*75}px"><span>${label(k)} · ${v}</span></div>`).join(''); renderHistory(data.recent_runs); }
-function renderHistory(runs){document.querySelector('#history').innerHTML=runs.length?runs.map(r=>`<div class="result ${r.status==='failed'?'failed':''}">${r.status.toUpperCase()} <span class="small">${label(r.failure_type)} · ${r.attempts} attempt(s) · ${r.duration_ms} ms</span></div>`).join(''):'No dashboard runs yet. Run a scenario to populate this local session.'}
-function renderTrace(run){document.querySelector('#traceStatus').textContent=`${run.status.toUpperCase()} · ${run.attempts} attempt(s) · ${run.duration_ms} ms`; document.querySelector('#timeline').classList.remove('empty'); document.querySelector('#timeline').innerHTML=run.logs.map(event=>`<div class="event ${event.event}"><i class="dot"></i><b>${label(event.event)}</b><span>attempt ${event.attempt}</span></div>`).join(''); document.querySelector('#logs').textContent=JSON.stringify(run.logs,null,2);}
-function renderTable(){let rows=evaluationData.rows.filter(r=>r.implementation==='reviewed');const type=typeFilter.value,outcome=outcomeFilter.value;if(type!=='all')rows=rows.filter(r=>r.failure_type===type);if(outcome!=='all')rows=rows.filter(r=>r.actual_status===outcome); const baseline=Object.fromEntries(evaluationData.rows.filter(r=>r.implementation==='v1').map(r=>[r.scenario,r]));evaluationRows.innerHTML=rows.map(r=>`<tr><td>${r.scenario}</td><td>${label(r.failure_type)}</td><td>${r.expected_status}</td><td class="status-${baseline[r.scenario].actual_status}">${baseline[r.scenario].actual_status}</td><td class="status-${r.actual_status}">${r.actual_status}</td><td>${r.attempts}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No scenarios match the selected filters.</td></tr>';}
-async function loadEvaluation(){const requestId=++dashboardRequest;try{const data=await request('/api/dashboard',{cache:'no-store'});if(requestId!==dashboardRequest)return;evaluationData=data;renderDashboard(evaluationData);renderTable();}catch(e){if(requestId===dashboardRequest)document.querySelector('#metrics').innerHTML=`<div class="empty">Unable to load evaluation: ${e.message}</div>`}}
-run.onclick=async()=>{const requestId=++runRequest;run.disabled=true;run.textContent='Running…';try{const body={name:name.value||'dashboard-run',failure_type:failure.value,recoverable:recoverable.checked,max_retries:Number(retries.value)};const result=await request('/api/simulations',{method:'POST',headers:{'Content-Type':'application/json','Cache-Control':'no-store'},cache:'no-store',body:JSON.stringify(body)});if(requestId!==runRequest)return;dashboardRequest++;runResult.innerHTML=`<div class="result ${result.status==='failed'?'failed':''}"><b>${result.status.toUpperCase()}</b><div class="small">${result.attempts} attempt(s) · ${result.duration_ms} ms${result.reason?` · ${result.reason}`:''}</div></div>`;renderTrace(result);if(evaluationData){evaluationData.recent_runs.unshift(result);renderHistory(evaluationData.recent_runs)}}catch(e){if(requestId===runRequest)runResult.innerHTML=`<div class="result failed">REQUEST ERROR<div class="small">${e.message}</div></div>`}finally{if(requestId===runRequest){run.disabled=false;run.innerHTML='Run simulation <span>→</span>'}}};
-retries.oninput=()=>retryValue.textContent=retries.value;typeFilter.onchange=renderTable;outcomeFilter.onchange=renderTable;
-(async()=>{try{await request('/api/health');connection.textContent='Local engine online';}catch(e){connection.textContent='Engine unavailable';}await loadEvaluation();const types=['success','api_timeout','tool_failure','invalid_response'];typeFilter.innerHTML='<option value="all">All failure types</option>'+types.map(t=>`<option value="${t}">${label(t)}</option>`).join('');})();
-document.head.insertAdjacentHTML('beforeend',`<style>.hero{display:none}main{padding-top:24px}.workflow-results{align-items:stretch}.workflow-controls .toggle{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:5px}.workflow-controls .toggle input{appearance:none;width:30px;height:16px;border-radius:9px;background:#39414c;position:relative;margin:0}.workflow-controls .toggle input:checked{background:var(--green)}.workflow-controls .toggle input:after{content:'';position:absolute;width:12px;height:12px;top:2px;left:2px;border-radius:50%;background:#fff}.workflow-controls .toggle input:checked:after{left:16px}.diagnosis{line-height:1.7}.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.comparison-grid>div{border-left:2px solid var(--line);padding-left:10px}.comparison-grid .success{border-color:var(--green)}.comparison-grid .failed,.comparison-grid .invalid{border-color:var(--red)}</style>`);
-const workflowReportArticle=workflowReport.closest('article');document.querySelector('.workflow-results').append(workflowReportArticle);workflowComparison.insertAdjacentHTML('afterend','<div id="workflowDiagnosis" class="diagnosis empty">Diagnosis appears after execution.</div>');
-function workflowSummary(run){return `<b>${run.mode}</b><br><span class="${run.status}">${run.status.toUpperCase()}</span> · ${run.attempts} attempt(s)<br>${run.stages.length}/5 stages · ${run.reason||run.report}</div>`}
-function renderWorkflowPair(data){const selected=workflowSafeguards.checked?data.safeguarded:data.baseline;renderWorkflow(selected);workflowComparison.innerHTML=`<div class="comparison-grid"><div class="${data.baseline.status}">${workflowSummary(data.baseline)}<div><div class="${data.safeguarded.status}">${workflowSummary(data.safeguarded)}</div></div>`;const safe=data.safeguarded;const retried=safe.logs.some(event=>event.event==='retry_scheduled');workflowDiagnosis.innerHTML=`<b>Execution diagnosis</b><br>Root cause: ${safe.detected_failures[0]||'none'}<br>Recovery action: ${retried?'bounded retry and response validation':'no retry required'}<br>Recovery outcome: ${safe.status==='success'?'successful recovery':safe.status==='failed'?'graceful termination':'invalid output'}<br>Downstream impact: ${safe.stages.length}/5 stages completed${safe.status==='failed'?', report generation blocked':''}.`}
-workflowRun.onclick=async()=>{workflowRun.disabled=true;workflowRun.textContent='Executing…';try{const data=await request('/api/workflow',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({failure_type:workflowFailure.value,safeguards:workflowSafeguards.checked})});renderWorkflowPair(data)}catch(error){workflowReport.textContent=`Workflow request failed: ${error.message}`}finally{workflowRun.disabled=false;workflowRun.innerHTML='Run Workflow <span>→</span>'}};
+const state = {
+  experiment: null,
+  selectedMode: "safeguarded",
+  selectedNode: null,
+  playbackTimer: null,
+  lastInspectorJson: "",
+};
+
+const PRESETS = {
+  api_timeout: {
+    query: "When does Project Orion launch?",
+    target_node: "tool_retrieval",
+    failure_type: "api_timeout",
+    affected_attempts: 1,
+    max_retries: 2,
+  },
+  malformed_response: {
+    query: "When does Project Atlas launch?",
+    target_node: "tool_retrieval",
+    failure_type: "malformed_response",
+    affected_attempts: 1,
+    max_retries: 2,
+  },
+  persistent_failure: {
+    query: "When does Project Orion launch?",
+    target_node: "tool_retrieval",
+    failure_type: "persistent_failure",
+    affected_attempts: 5,
+    max_retries: 2,
+  },
+};
+
+const DEFAULT_NODES = [
+  { node: "query_interpretation", label: "Query", state: "pending", duration_ms: 0, attempts: 0, retries: 0 },
+  { node: "task_planning", label: "Plan", state: "pending", duration_ms: 0, attempts: 0, retries: 0 },
+  { node: "tool_retrieval", label: "Retrieve", state: "pending", duration_ms: 0, attempts: 0, retries: 0 },
+  { node: "response_validation", label: "Validate", state: "pending", duration_ms: 0, attempts: 0, retries: 0 },
+  { node: "final_generation", label: "Respond", state: "pending", duration_ms: 0, attempts: 0, retries: 0 },
+];
+
+const NODE_ICONS = {
+  query_interpretation: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+  task_planning: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="18" r="1"/></svg>`,
+  tool_retrieval: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
+  response_validation: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  final_generation: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 2 11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+};
+
+const SHORT_LABELS = {
+  query_interpretation: "Query",
+  task_planning: "Plan",
+  tool_retrieval: "Retrieve",
+  response_validation: "Validate",
+  final_generation: "Respond",
+};
+
+const $ = (id) => document.getElementById(id);
+
+function esc(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+// Presentation Mode
+$("present-btn").addEventListener("click", () => {
+  $("app-shell").classList.add("presenting");
+  $("exit-present-btn").classList.remove("hidden");
+});
+$("exit-present-btn").addEventListener("click", () => {
+  $("app-shell").classList.remove("presenting");
+  $("exit-present-btn").classList.add("hidden");
+});
+
+// Navigation
+document.querySelectorAll(".nav-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+    document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+    tab.classList.add("active");
+    const view = tab.dataset.view;
+    $(`view-${view}`).classList.add("active");
+    if (view === "evaluation") loadEvaluation();
+    if (view === "traces") loadTraces();
+  });
+});
+
+// Presets
+document.querySelectorAll(".preset-tile").forEach((tile) => {
+  tile.addEventListener("click", () => {
+    document.querySelectorAll(".preset-tile").forEach((t) => t.classList.remove("active"));
+    tile.classList.add("active");
+    const p = PRESETS[tile.dataset.preset];
+    if (p) {
+      $("cfg-query").value = p.query;
+      $("cfg-target-node").value = p.target_node;
+      $("cfg-failure-type").value = p.failure_type;
+      $("cfg-affected-attempts").value = p.affected_attempts;
+      $("cfg-max-retries").value = p.max_retries;
+    }
+  });
+});
+
+// Run Experiment
+$("run-experiment-btn").addEventListener("click", runExperiment);
+
+async function runExperiment() {
+  const btn = $("run-experiment-btn");
+  btn.disabled = true;
+  btn.textContent = "Executing...";
+
+  const payload = {
+    workflow: "day19_rag",
+    query: $("cfg-query").value,
+    target_node: $("cfg-target-node").value,
+    failure_type: $("cfg-failure-type").value,
+    affected_attempts: Number($("cfg-affected-attempts").value),
+    max_retries: Number($("cfg-max-retries").value),
+  };
+
+  try {
+    const res = await fetch("/api/experiments/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const exp = await res.json();
+    displayExperiment(exp, "Trace Replay (Recorded)");
+  } catch (err) {
+    $("outcome-strip").classList.remove("hidden");
+    $("outcome-headline").textContent = "Experiment failed to run";
+    $("outcome-summary").textContent = err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Run Experiment";
+  }
+}
+
+function displayExperiment(exp, modeLabel) {
+  state.experiment = exp;
+  $("replay-btn").disabled = false;
+  $("export-json-btn").disabled = false;
+  $("export-csv-btn").disabled = false;
+  $("playback-indicator").textContent = modeLabel;
+  $("outcome-strip").classList.add("hidden");
+
+  animatePlayback(exp);
+}
+
+function animatePlayback(exp) {
+  if (state.playbackTimer) clearInterval(state.playbackTimer);
+  const bNodes = exp.baseline.nodes;
+  const sNodes = exp.safeguarded.nodes;
+  let step = 1;
+
+  const renderStep = (limit) => {
+    renderGraph("graph-baseline", bNodes, "baseline", limit);
+    renderGraph("graph-safeguarded", sNodes, "safeguarded", limit);
+  };
+
+  renderStep(step);
+  // 5 stages * 600ms = 3.0s cinematic trace replay
+  state.playbackTimer = setInterval(() => {
+    step += 1;
+    renderStep(step);
+    if (step >= 5) {
+      clearInterval(state.playbackTimer);
+      state.playbackTimer = null;
+      renderOutcome(exp);
+    }
+  }, 600);
+}
+
+function renderEdgeSvg(stateStr) {
+  const isSkipped = stateStr === "skipped" || stateStr === "failed";
+  const isActive = stateStr === "successful" || stateStr === "recovered";
+  const stroke = isActive ? "#10b981" : isSkipped ? "#323846" : "#2b313e";
+  const pulseClass = isActive ? "edge-pulse" : "";
+  const dash = isSkipped ? 'stroke-dasharray="3 3"' : "";
+  return `
+    <svg class="g-edge" viewBox="0 0 34 24" fill="none">
+      <path d="M2 12 C12 12, 20 12, 29 12" stroke="${stroke}" stroke-width="1.8" ${dash} class="${pulseClass}"/>
+      <polygon points="27,8 33,12 27,16" fill="${stroke}"/>
+    </svg>
+  `;
+}
+
+function renderGraph(containerId, nodes, mode, visibleCount) {
+  const container = $(containerId);
+  container.innerHTML = nodes
+    .map((n, idx) => {
+      const shownState = idx < visibleCount ? n.state : "pending";
+      const isSelected = state.selectedMode === mode && state.selectedNode === n.node ? "selected" : "";
+      const boxState =
+        shownState === "failed"
+          ? "state-box-failed"
+          : shownState === "retrying"
+          ? "state-box-retrying"
+          : "";
+      const retryTag =
+        idx < visibleCount && n.retries > 0
+          ? `<div class="retry-loop-tag">↻ ${n.retries} retry loop</div>`
+          : "";
+      const edge = idx < nodes.length - 1 ? renderEdgeSvg(shownState) : "";
+
+      return `
+        <div class="g-node ${isSelected} ${boxState}" data-mode="${mode}" data-node="${n.node}">
+          <div class="g-node-head">
+            <span class="g-node-id">${NODE_ICONS[n.node] || ""}${SHORT_LABELS[n.node] || n.label}</span>
+            <span class="state-pill state-${shownState}">${shownState}</span>
+          </div>
+          <div class="g-node-meta">${idx < visibleCount ? `${n.attempts} att · ${n.duration_ms} ms` : "pending"}</div>
+          ${retryTag}
+        </div>
+        ${edge}
+      `;
+    })
+    .join("");
+
+  container.querySelectorAll(".g-node").forEach((el) => {
+    el.addEventListener("click", () => {
+      if (!state.experiment) return;
+      state.selectedMode = el.dataset.mode;
+      state.selectedNode = el.dataset.node;
+      renderGraph("graph-baseline", state.experiment.baseline.nodes, "baseline", 5);
+      renderGraph("graph-safeguarded", state.experiment.safeguarded.nodes, "safeguarded", 5);
+      openInspector(state.selectedMode, state.selectedNode);
+    });
+  });
+}
+
+function renderOutcome(exp) {
+  const strip = $("outcome-strip");
+  strip.classList.remove("hidden");
+  $("outcome-exp-id").textContent = `EXPERIMENT ${exp.experiment_id}`;
+
+  const b = exp.baseline;
+  const s = exp.safeguarded;
+  let headline = "Same failure. Different outcomes.";
+  if (b.status === "success" && s.status === "success") {
+    headline = "Nominal execution. Both agents succeeded.";
+  } else if (s.status === "failed") {
+    headline = "Persistent outage. Safeguards terminated gracefully.";
+  }
+  $("outcome-headline").textContent = headline;
+  $("outcome-summary").textContent = exp.diagnostics.summary;
+
+  $("outcome-metrics").innerHTML = `
+    <span>Failed node: <strong>${esc(b.failed_node || s.failed_node || "none")}</strong></span>
+    <span>Retries: <strong>${s.retry_count}</strong></span>
+    <span>Valid output: <strong>${s.output_valid}</strong></span>
+  `;
+
+  const bPill = $("baseline-status-pill");
+  bPill.textContent = b.status;
+  bPill.className = `state-pill state-${b.status}`;
+
+  const sPill = $("safeguarded-status-pill");
+  sPill.textContent = s.status;
+  sPill.className = `state-pill state-${s.status}`;
+
+  $("baseline-response").textContent = b.final_response;
+  $("safeguarded-response").textContent = s.final_response;
+}
+
+function openInspector(mode, nodeName) {
+  const run = state.experiment[mode];
+  const node = run.nodes.find((n) => n.node === nodeName);
+  if (!node) return;
+
+  $("inspector-slide").classList.remove("hidden");
+  $("inspector-mode").textContent = mode.toUpperCase();
+  $("inspector-title").textContent = node.label;
+
+  $("inspector-details").innerHTML = `
+    <div class="kv-row"><span>State</span><span class="mono">${esc(node.state)}</span></div>
+    <div class="kv-row"><span>Attempts</span><span class="mono">${node.attempts}</span></div>
+    <div class="kv-row"><span>Retries</span><span class="mono">${node.retries}</span></div>
+    <div class="kv-row"><span>Duration</span><span class="mono">${node.duration_ms} ms</span></div>
+    <div class="kv-row"><span>Recovery</span><span>${esc(node.recovery_decision || "None")}</span></div>
+    ${node.error ? `<div class="insp-label mono" style="margin-top:8px;color:var(--red);">ERROR</div><pre class="json-block">${esc(JSON.stringify(node.error, null, 2))}</pre>` : ""}
+  `;
+
+  const ioObj = { inputs: node.inputs, outputs: node.outputs };
+  state.lastInspectorJson = JSON.stringify(ioObj, null, 2);
+  $("inspector-io").innerHTML = `
+    <pre class="json-block">${esc(state.lastInspectorJson)}</pre>
+  `;
+
+  const nodeEvents = run.events.filter((e) => e.node_name === nodeName);
+  $("inspector-timeline").innerHTML = nodeEvents
+    .map(
+      (ev) => `
+      <div class="timeline-item">
+        <div><strong class="mono">${esc(ev.event_type)}</strong> · attempt ${ev.attempt}</div>
+        <div class="muted">${ev.duration_ms} ms · ${esc(ev.status)}</div>
+        ${ev.detail ? `<div class="muted">${esc(ev.detail)}</div>` : ""}
+      </div>
+    `
+    )
+    .join("");
+}
+
+$("close-inspector-btn").addEventListener("click", () => {
+  $("inspector-slide").classList.add("hidden");
+});
+
+$("copy-io-btn").addEventListener("click", () => {
+  if (state.lastInspectorJson && navigator.clipboard) {
+    navigator.clipboard.writeText(state.lastInspectorJson);
+    $("copy-io-btn").textContent = "Copied";
+    setTimeout(() => { $("copy-io-btn").textContent = "Copy JSON"; }, 1200);
+  }
+});
+
+// Replay & Export
+$("replay-btn").addEventListener("click", async () => {
+  if (!state.experiment) return;
+  const res = await fetch(`/api/experiments/${state.experiment.experiment_id}/replay`, { method: "POST" });
+  if (res.ok) {
+    const exp = await res.json();
+    displayExperiment(exp, "Trace Replay (Recorded)");
+  }
+});
+
+$("export-json-btn").addEventListener("click", () => {
+  if (!state.experiment) return;
+  window.location.href = `/api/experiments/${state.experiment.experiment_id}/export?format=json`;
+});
+
+$("export-csv-btn").addEventListener("click", () => {
+  if (!state.experiment) return;
+  window.location.href = `/api/experiments/${state.experiment.experiment_id}/export?format=csv`;
+});
+
+// Evaluation Charts & Matrix
+async function loadEvaluation() {
+  const [wfRes, d28Res] = await Promise.all([
+    fetch("/api/evaluation/workflow"),
+    fetch("/api/evaluation"),
+  ]);
+  const wf = await wfRes.json();
+  const d28 = await d28Res.json();
+
+  const metricsList = [
+    ["Execution Correctness", wf.baseline.execution_correctness, wf.safeguarded.execution_correctness],
+    ["Recovery Success", wf.baseline.recovery_success, wf.safeguarded.recovery_success],
+    ["Graceful Failure", wf.baseline.graceful_failure_handling, wf.safeguarded.graceful_failure_handling],
+    ["Output Validity", wf.baseline.output_validity, wf.safeguarded.output_validity],
+  ];
+
+  $("eval-bars").innerHTML = metricsList
+    .map(([label, bVal, sVal]) => {
+      const delta = (sVal - bVal).toFixed(1);
+      const deltaTag = delta > 0 ? `<span class="delta-pill">+${delta} pp</span>` : "";
+      return `
+        <div class="bar-group">
+          <div class="bar-label">
+            <span>${label}${deltaTag}</span>
+            <span class="mono">Base ${bVal}% · Safe ${sVal}%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill-base" style="width:${bVal}%"></div></div>
+          <div class="bar-track"><div class="bar-fill-safe" style="width:${sVal}%"></div></div>
+        </div>
+      `;
+    })
+    .join("");
+
+  $("eval-tradeoffs").innerHTML = `
+    <div class="tradeoff-card">
+      <div class="muted">RECOVERY GAIN</div>
+      <div class="tradeoff-val" style="color:var(--emerald)">+${(wf.safeguarded.recovery_success - wf.baseline.recovery_success).toFixed(1)}%</div>
+      <div class="muted">vs baseline</div>
+    </div>
+    <div class="tradeoff-card">
+      <div class="muted">RETRY OVERHEAD</div>
+      <div class="tradeoff-val">${wf.safeguarded.retry_overhead}</div>
+      <div class="muted">avg retries / run</div>
+    </div>
+    <div class="tradeoff-card">
+      <div class="muted">BASELINE LATENCY</div>
+      <div class="tradeoff-val">${wf.baseline.avg_latency_ms} ms</div>
+      <div class="muted">local in-memory</div>
+    </div>
+    <div class="tradeoff-card">
+      <div class="muted">SAFEGUARDED LATENCY</div>
+      <div class="tradeoff-val">${wf.safeguarded.avg_latency_ms} ms</div>
+      <div class="muted">local in-memory</div>
+    </div>
+  `;
+
+  const byScenario = {};
+  wf.rows.forEach((r) => {
+    byScenario[r.scenario] = byScenario[r.scenario] || {};
+    byScenario[r.scenario][r.mode] = r;
+  });
+
+  const tbody = document.querySelector("#eval-matrix tbody");
+  tbody.innerHTML = Object.entries(byScenario)
+    .map(([name, pair]) => {
+      const b = pair.baseline || {};
+      const s = pair.safeguarded || {};
+      return `
+        <tr>
+          <td class="mono">${esc(name)}</td>
+          <td class="mono">${esc(s.failure_type || b.failure_type)}</td>
+          <td><button class="matrix-cell-btn state-${b.status}" onclick='showMatrixDetail(${JSON.stringify(b)})'>${esc(b.status)}</button></td>
+          <td><button class="matrix-cell-btn state-${s.status}" onclick='showMatrixDetail(${JSON.stringify(s)})'>${esc(s.status)}</button></td>
+          <td class="mono">${s.retry_count ?? 0}</td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  $("day28-kpis").innerHTML = `
+    <div class="kpi-box"><div class="muted">DAY-28 V1 CORRECTNESS</div><div class="kpi-val">${d28.baseline.execution_correctness}%</div></div>
+    <div class="kpi-box"><div class="muted">DAY-28 REVIEWED CORRECTNESS</div><div class="kpi-val">${d28.enhanced.execution_correctness}%</div></div>
+    <div class="kpi-box"><div class="muted">DAY-28 SCENARIOS</div><div class="kpi-val">${d28.scenario_count}</div></div>
+  `;
+}
+
+window.showMatrixDetail = (row) => {
+  const box = $("matrix-detail");
+  box.classList.remove("hidden");
+  box.innerHTML = `
+    <strong>${esc(row.scenario)} (${esc(row.mode)})</strong> —
+    Status: <span class="mono">${esc(row.status)}</span> ·
+    Expected: <span class="mono">${esc(row.expected_status)}</span> ·
+    Outcome: <span class="mono">${esc(row.recovery_outcome)}</span> ·
+    Output valid: <span class="mono">${row.output_valid}</span> ·
+    Duration: <span class="mono">${row.duration_ms} ms</span>
+  `;
+};
+
+$("run-eval-btn").addEventListener("click", loadEvaluation);
+
+// Forensic Traces
+let cachedTraces = [];
+
+async function loadTraces() {
+  const res = await fetch("/api/experiments");
+  const data = await res.json();
+  cachedTraces = data.experiments || [];
+  renderTracesList(cachedTraces);
+}
+
+function renderTracesList(items) {
+  const list = $("traces-list");
+  if (!items.length) {
+    list.innerHTML = `<div class="muted">No saved experiments yet. Run one in Mission Control.</div>`;
+    return;
+  }
+  list.innerHTML = items
+    .map(
+      (e) => `
+      <button class="trace-item" onclick="inspectForensic('${e.experiment_id}', this)">
+        <div class="mono" style="font-size:11px;color:var(--emerald)">${esc(e.experiment_id)}</div>
+        <div style="font-size:12px;margin:2px 0;">${esc(e.query)}</div>
+        <div class="muted mono">${esc(e.failure_type)} · B:${esc(e.baseline_status)} / S:${esc(e.safeguarded_status)}</div>
+      </button>
+    `
+    )
+    .join("");
+}
+
+$("trace-search").addEventListener("input", (e) => {
+  const q = e.target.value.toLowerCase();
+  const filtered = cachedTraces.filter(
+    (t) =>
+      t.experiment_id.toLowerCase().includes(q) ||
+      t.query.toLowerCase().includes(q) ||
+      t.failure_type.toLowerCase().includes(q)
+  );
+  renderTracesList(filtered);
+});
+
+window.inspectForensic = async (id, btnEl) => {
+  document.querySelectorAll(".trace-item").forEach((el) => el.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+
+  const res = await fetch(`/api/experiments/${id}`);
+  if (!res.ok) return;
+  const exp = await res.json();
+  const d = exp.diagnostics;
+
+  $("traces-detail").innerHTML = `
+    <div class="eval-head" style="margin-bottom:12px;">
+      <div>
+        <div class="mono muted">${esc(exp.experiment_id)} · ${esc(exp.created_at)}</div>
+        <h3>Root-Cause Investigation</h3>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-ghost" onclick="loadInMissionControl('${exp.experiment_id}')">Open in Canvas</button>
+        <a class="btn-ghost" href="/api/experiments/${exp.experiment_id}/export?format=json" style="text-decoration:none;">Export JSON</a>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-bottom:14px;">
+      <p style="margin-bottom:8px;">${esc(d.summary)}</p>
+      <div class="kv-row"><span>Root Failure Location</span><span class="mono">${esc(d.root_failure_location)}</span></div>
+      <div class="kv-row"><span>Propagation</span><span>${esc(d.failure_propagation)}</span></div>
+      <div class="kv-row"><span>Recovery Mechanism</span><span>${esc(d.recovery_mechanism)}</span></div>
+      <div class="kv-row"><span>Final Outcome</span><span>${esc(d.final_outcome)}</span></div>
+    </div>
+
+    <div class="chart-title mono">SEQUENTIAL EVENT WATERFALL (SAFEGUARDED TRACE)</div>
+    <div>
+      ${exp.safeguarded.events
+        .map(
+          (ev) => `
+          <div class="waterfall-row">
+            <span class="mono">${esc(ev.node_name)}</span>
+            <span>${esc(ev.event_type)} (att ${ev.attempt}) <span class="state-pill state-${ev.status}">${esc(ev.status)}</span></span>
+            <span class="mono muted" style="text-align:right;">${ev.duration_ms} ms</span>
+          </div>
+        `
+        )
+        .join("")}
+    </div>
+  `;
+};
+
+window.loadInMissionControl = async (id) => {
+  const res = await fetch(`/api/experiments/${id}`);
+  if (res.ok) {
+    const exp = await res.json();
+    document.querySelector('[data-view="lab"]').click();
+    displayExperiment(exp, "Trace Replay (Recorded)");
+  }
+};
+
+$("refresh-traces-btn").addEventListener("click", loadTraces);
+
+// Init
+renderGraph("graph-baseline", DEFAULT_NODES, "baseline", 5);
+renderGraph("graph-safeguarded", DEFAULT_NODES, "safeguarded", 5);

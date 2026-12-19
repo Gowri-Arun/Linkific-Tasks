@@ -1,0 +1,15 @@
+scenario,mode,failure_type,status,expected_status,expected_met,retry_count,duration_ms,output_valid,recovery_outcome,failed_node
+nominal_execution,baseline,none,success,success,True,0,0.229,True,nominal_success,none
+nominal_execution,safeguarded,none,success,success,True,0,0.171,True,nominal_success,none
+transient_timeout_recovery,baseline,api_timeout,failed,failed,True,0,0.062,False,unhandled_failure,tool_retrieval
+transient_timeout_recovery,safeguarded,api_timeout,recovered,recovered,True,1,0.111,True,recovered_via_retry,none
+transient_tool_exception_recovery,baseline,tool_exception,failed,failed,True,0,0.637,False,unhandled_failure,tool_retrieval
+transient_tool_exception_recovery,safeguarded,tool_exception,recovered,recovered,True,1,1.033,True,recovered_via_retry,none
+malformed_response_containment,baseline,malformed_response,invalid,failed,False,0,0.078,False,invalid_output_propagated,none
+malformed_response_containment,safeguarded,malformed_response,recovered,recovered,True,1,8.91,True,recovered_via_retry,none
+empty_retrieval_recovery,baseline,empty_retrieval,success,failed,False,0,0.727,True,nominal_success,none
+empty_retrieval_recovery,safeguarded,empty_retrieval,recovered,recovered,True,1,0.249,True,recovered_via_retry,none
+persistent_failure_graceful_stop,baseline,persistent_failure,failed,failed,True,0,0.058,False,unhandled_failure,tool_retrieval
+persistent_failure_graceful_stop,safeguarded,persistent_failure,failed,failed,True,2,0.087,False,graceful_termination,tool_retrieval
+retry_exhaustion_containment,baseline,api_timeout,failed,failed,True,0,5.682,False,unhandled_failure,tool_retrieval
+retry_exhaustion_containment,safeguarded,api_timeout,failed,failed,True,1,0.258,False,graceful_termination,tool_retrieval
